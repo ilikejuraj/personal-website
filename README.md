@@ -8,7 +8,7 @@ The site is built using Astro, uses plain CSS, bun as the package manager, and V
 
 ## Running it locally
 
-You need Bun and Node.js 22.12 or newer.
+You need Bun and Node.js 22.23.4 or newer.
 
 ```sh
 bun install
