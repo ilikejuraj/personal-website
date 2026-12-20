@@ -1,0 +1,133 @@
+---
+import { fullName, githubLink, linkedinLink } from "../consts";
+---
+
+<footer class="page-width">
+  <ul class="dot-list">
+    <li>{fullName}</li>
+    <li>{new Date().getFullYear()}</li>
+  </ul>
+  <ul class="link-list">
+    <li>
+      <a href={githubLink} target="_blank">
+        GitHub
+      </a>
+    </li>
+    <li>
+      <a href={linkedinLink} target="_blank">
+        LinkedIn
+      </a>
+    </li>
+    <li>
+      <button type="button" popovertarget="business-card">
+        Business card
+      </button>
+      <div id="business-card" popover>
+        <img
+          src="/business-card.png"
+          width="456"
+          height="456"
+          loading="lazy"
+          decoding="async"
+          alt="LinkedIn business card QR code"
+        />
+      </div>
+    </li>
+  </ul>
+</footer>
+
+<style>
+  footer {
+    margin-top: var(--space-section);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+    padding-block: var(--space-lg) var(--space-xl);
+    font-size: var(--font-size-md);
+  }
+
+  /* Safari removes a closing popover and its ::backdrop at once, so the card stays rendered and draws its own blur to fade out. */
+  #business-card {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  #business-card:popover-open {
+    visibility: visible;
+  }
+
+  #business-card::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg) 50%, transparent);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+  }
+
+  /* Safari < 18 needs the prefix; the build drops it beside the unprefixed property. */
+  @supports (-webkit-backdrop-filter: none) {
+    #business-card::before {
+      -webkit-backdrop-filter: blur(12px);
+    }
+  }
+
+  #business-card img {
+    --size: 228px;
+    display: none;
+    width: min(var(--size), 100vw - 2 * var(--page-pad), 100dvh - 2 * var(--page-pad));
+    height: auto;
+    border-radius: 8%;
+    pointer-events: auto;
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  /* Longhands: the build drops allow-discrete from a `transition` shorthand. */
+  @media (prefers-reduced-motion: no-preference) {
+    #business-card,
+    #business-card::before,
+    #business-card img {
+      transition-property: opacity, scale, visibility, display, overlay;
+      transition-duration: 160ms;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  #business-card:popover-open::before {
+    opacity: 1;
+  }
+
+  #business-card:popover-open img {
+    display: block;
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    #business-card:popover-open img {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @media (max-width: 640px) {
+    footer {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+
+    #business-card img {
+      --size: 152px;
+    }
+  }
+</style>

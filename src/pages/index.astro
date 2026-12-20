@@ -1,8 +1,9 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import { fullName, role } from "../consts";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Coming soon" description={`${fullName}, ${role}. This page is coming soon.`}>
+  <PageHeading title="Coming soon" />
 </Layout>
