@@ -1,0 +1,35 @@
+---
+import type { SvgComponent } from "astro/types";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+
+const icons = import.meta.glob<{ default: SvgComponent }>("../assets/icons/tech/*.svg", { eager: true });
+const slug = name
+  .toLowerCase()
+  .replaceAll("+", "plus")
+  .replaceAll("#", "sharp")
+  .replace(/[^a-z0-9]/g, "");
+const Icon = icons[`../assets/icons/tech/${slug}.svg`]?.default;
+---
+
+<span class="label">
+  {Icon && <Icon width={14} height={14} fill="currentColor" aria-hidden="true" />}
+  {name}
+</span>
+
+<style>
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-xs);
+    border: var(--border-strong);
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+  }
+</style>

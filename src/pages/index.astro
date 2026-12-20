@@ -1,8 +1,119 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import TimelineItem from "../components/TimelineItem.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { firstName, fullName, role, maxFeaturedProjects } from "../consts";
+
+const education = (await getCollection("education")).map(
+  ({ data: { institution: title, degree, description, ...entry } }) => ({
+    title,
+    subtitle: `${degree}, ${description}`,
+    ...entry,
+  }),
+);
+const experience = (await getCollection("experience")).map(
+  ({ data: { company: title, role: subtitle, ...entry } }) => ({ title, subtitle, ...entry }),
+);
+const timeline = [...education, ...experience].sort((a, b) => b.start.localeCompare(a.start));
+
+const tagline = `a ${role} in Vienna`;
+
+const featured = (await getCollection("projects", ({ data }) => data.featured))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, maxFeaturedProjects);
 ---
 
-<Layout>
-	<Welcome />
+<Layout description={`${fullName}, ${tagline}`}>
+  <div class="intro">
+    <section aria-labelledby="about">
+      <PageHeading eyebrow="Hey, I'm" title={firstName} />
+      <!--
+      Flag emoji: Twemoji, (c) Twitter, Inc and other contributors, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ .
+      Modified: subset to the Austrian flag from the Twemoji Country Flags font (country-flag-emoji-polyfill).
+      -->
+      <p class="tagline">{tagline} &#x1F1E6;&#x1F1F9;</p>
+      <h2 id="about" class="visually-hidden">
+        About
+      </h2>
+      <p class="bio">
+        I'm currently studying at TU Wien, where I focus on Distributed & Next Generation Computing and Machine
+        Learning. I've been programming in Python since freshman year at high school and have coursework in Java and
+        TypeScript. I don't shy away from learning new technologies and languages though, so I'm always out trying new
+        stuff.
+      </p>
+
+      <p class="bio">In my freetime, I love playing tennis, golf, Call of Duty, and going to the gym.</p>
+    </section>
+    <section class="timeline" aria-labelledby="timeline">
+      <h2 id="timeline" class="visually-hidden">
+        Education and Experience
+      </h2>
+      <ol>
+        {timeline.map((entry) => (
+          <TimelineItem {...entry} />
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  {featured.length > 0 && (
+    <section class="projects" aria-labelledby="projects">
+      <h2 id="projects">Featured projects</h2>
+      <ProjectGrid projects={featured} />
+    </section>
+  )}
 </Layout>
+
+<style>
+  @font-face {
+    font-family: "Twemoji Flag AT";
+    src: url("../assets/fonts/twemoji-flag-at.woff2") format("woff2");
+    unicode-range: U+1F1E6, U+1F1F9;
+  }
+
+  .tagline {
+    font-size: var(--font-size-xl);
+    font-family: "Twemoji Flag AT", var(--font-sans);
+    margin-top: var(--space-md);
+    line-height: var(--line-height-heading);
+    text-wrap: balance;
+  }
+
+  .bio {
+    max-width: 38rem;
+    margin-top: var(--space-xl);
+    color: var(--muted);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-section);
+  }
+
+  .timeline {
+    display: grid;
+  }
+
+  .timeline ol {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects {
+    margin-top: var(--space-section);
+  }
+
+  .projects h2 {
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-2xl);
+  }
+
+  @media (max-width: 1023px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
