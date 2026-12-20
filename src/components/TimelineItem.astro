@@ -1,0 +1,95 @@
+---
+import type { TimelineEntry } from "../content.config";
+
+type Props = TimelineEntry & {
+  title: string;
+  subtitle: string;
+};
+
+const { start, end, location, highlights, title, subtitle } = Astro.props;
+
+function formatYearMonth(value: string) {
+  const [year, month] = value.split("-");
+  if (!month) return year;
+  return `${new Date(2000, Number(month) - 1).toLocaleString("en-US", { month: "short" })} ${year}`;
+}
+---
+
+<li class:list={["item", { current: !end }]}>
+  <span class="node" aria-hidden="true"></span>
+  <ul class="secondary dot-list">
+    <li class="dates">
+      <time datetime={start}>{formatYearMonth(start)}</time> –{" "}
+      {end ? <time datetime={end}>{formatYearMonth(end)}</time> : "Present"}
+    </li>
+    <li>{location}</li>
+  </ul>
+  <h3>{title}</h3>
+  <p class="subtitle">{subtitle}</p>
+  {highlights.length > 0 && (
+    <ul class="notes dot-list secondary">
+      {highlights.map((highlight) => (
+        <li>{highlight}</li>
+      ))}
+    </ul>
+  )}
+</li>
+
+<style>
+  .item {
+    --node: 0.6875rem;
+    /* Centres the node on the heading's first line, below the dates line and the heading's margin. */
+    --node-top: calc(
+      var(--font-size-sm) * var(--line-height-body) + var(--space-3xs) +
+        (var(--font-size-lg) * var(--line-height-heading) - var(--node)) / 2
+    );
+    position: relative;
+    padding-left: var(--space-xl);
+  }
+
+  .item:not(:last-child) {
+    flex-grow: 1;
+    padding-bottom: var(--space-xl);
+  }
+
+  .item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--node) / 2 - 0.5px);
+    top: calc(var(--node-top) + var(--node));
+    bottom: calc(-1 * var(--node-top));
+    border-inline-start: var(--border-strong);
+  }
+
+  .node {
+    position: absolute;
+    left: 0;
+    top: var(--node-top);
+    width: var(--node);
+    height: var(--node);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+  }
+
+  .current .node {
+    border-color: var(--text);
+    background: var(--text);
+  }
+
+  .dates {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin-top: var(--space-3xs);
+  }
+
+  .subtitle {
+    margin-top: var(--space-3xs);
+    font-size: var(--font-size-md);
+  }
+
+  .notes {
+    margin-top: var(--space-2xs);
+  }
+</style>

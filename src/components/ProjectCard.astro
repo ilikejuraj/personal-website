@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Label from "./Label.astro";
+
+type Props = CollectionEntry<"projects">;
+
+const { id, data } = Astro.props;
+const headingId = `project-${id}`;
+
+const kindLabel = {
+  personal: "Personal",
+  university: "University",
+  work: "Work",
+  opensource: "Open-source",
+} satisfies Record<Props["data"]["kind"], string>;
+const teamLabel = { solo: "Solo", team: "Team" } satisfies Record<Props["data"]["team"], string>;
+
+const links = [
+  { href: data.repoUrl, label: "GitHub" },
+  { href: data.prodUrl, label: "Live site" },
+].filter(({ href }) => href);
+---
+
+<article class="card" aria-labelledby={headingId}>
+  <div class="head">
+    <h3 id={headingId}>{data.title}</h3>
+    <ul class="meta">
+      <li>
+        <Label name={kindLabel[data.kind]} />
+      </li>
+      <li>
+        <Label name={teamLabel[data.team]} />
+      </li>
+    </ul>
+  </div>
+  <p class="description">{data.description}</p>
+  {data.team === "team" && (
+    <p class="contribution">
+      <strong>My contribution:</strong> {data.contribution}
+    </p>
+  )}
+  <ul class="stack">
+    {data.stack.map((name) => (
+      <li>
+        <Label name={name} />
+      </li>
+    ))}
+  </ul>
+  {links.length > 0 && (
+    <ul class="links link-list">
+      {links.map(({ href, label }) => (
+        <li>
+          <a href={href} target="_blank">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-lg);
+    border: var(--border-strong);
+    font-size: var(--font-size-md);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  h3 {
+    min-width: 0;
+  }
+
+  .description {
+    margin-top: var(--space-xs);
+    color: var(--muted);
+  }
+
+  .contribution {
+    margin-top: var(--space-sm);
+  }
+
+  .meta,
+  .stack {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .stack {
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: var(--space-lg);
+  }
+
+  .links {
+    padding-top: var(--space-md);
+  }
+
+  @media (max-width: 1023px) {
+    .head {
+      flex-direction: column;
+    }
+  }
+</style>
