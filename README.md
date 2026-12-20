@@ -1,46 +1,44 @@
-# Astro Starter Kit: Basics
+# jurajpovinec.com
+
+This is the code for my personal site, [jurajpovinec.com](https://jurajpovinec.com).
+
+## Stack
+
+The site is built using Astro, uses plain CSS, bun as the package manager, and Vercel as the hosting provider.
+
+## Running it locally
+
+You need Bun and Node.js 22.12 or newer.
 
 ```sh
-bun create astro@latest -- --template basics
+bun install
+bun run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The dev server runs at `http://localhost:4321`.
 
-## 🚀 Project Structure
+| Command                | What it does                                            |
+| :--------------------- | :------------------------------------------------------ |
+| `bun run dev`          | Starts the dev server                                   |
+| `bun run build`        | Type checks the code, then builds the site into `dist/` |
+| `bun run preview`      | Serves the build from `dist/`                           |
+| `bun run format`       | Formats the code with Prettier                          |
+| `bun run format:check` | Checks the formatting without changing any files        |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Deployment
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Vercel builds and deploys the site from GitHub.
+Each push to `main` updates jurajpovinec.com, and every other branch gets a preview deployment.
+On every pull request and every push to `main`, GitHub Actions checks the formatting and runs the build.
+Dependabot opens weekly pull requests that update the dependencies and GitHub Actions.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Credits
 
-## 🧞 Commands
+The Austrian flag emoji on the home page is Twemoji art, © Twitter, Inc and other contributors,
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+It comes from the Twemoji Country Flags font in
+[country-flag-emoji-polyfill](https://github.com/talkjs/country-flag-emoji-polyfill),
+subset the Austrian flag (`src/assets/fonts/twemoji-flag-at.woff2`).
 
-All commands are run from the root of the project, from a terminal:
-`
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`                 | Starts local dev server at `localhost:4321`      |
-| `bun build`               | Build your production site to `./dist/`          |
-| `bun preview`             | Preview your build locally, before deploying     |
-| `bun astro ...`           | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help`     | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The technology icons come from [Simple Icons](https://simpleicons.org), released under CC0.
+The logos are trademarks of their owners.

@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import { fullName, role } from "../consts";
+---
+
+<Layout title="Page not found" description={`${fullName}, ${role}. This page doesn't exist.`}>
+  <PageHeading eyebrow="404" title="Page not found" />
+</Layout>
