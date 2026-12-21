@@ -12,8 +12,5 @@ node_modules/
 .env.*
 !.env.example
 
-# vercel cli
-.vercel/
-
 # macOS-specific
 .DS_Store
