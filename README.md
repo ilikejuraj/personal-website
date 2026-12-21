@@ -4,7 +4,7 @@ This is the code for my personal site.
 
 ## Stack
 
-The site is built using Astro, TypeScript and plain CSS. It is hosted on Vercel and uses Bun as the package manager.
+The site is built using Astro, TypeScript, plain CSS and Bun.
 
 ## Running it locally
 

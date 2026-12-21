@@ -62,7 +62,7 @@
   kind: personal
   team: solo
   description: Designed and built a personal website with a minimalistic and clean design. Focused on performance, accessibility and being lightweight.
-  stack: [Astro, TypeScript, CSS, YAML, Bun, Vercel, GitHub Actions]
+  stack: [Astro, TypeScript, CSS, YAML, Bun, GitHub Actions, Cloudflare]
   repoUrl: https://github.com/ilikejuraj/personal-website
   prodUrl: https://jurajpovinec.com
   featured: false
