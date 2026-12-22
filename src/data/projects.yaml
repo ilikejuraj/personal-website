@@ -19,8 +19,8 @@
 - title: Notion Calendar Sync
   kind: personal
   team: solo
-  description: Built a simple python app that parses my personal Notion assignment database and turns into a calendar subscription.
-  stack: [Python, uv, Vercel]
+  description: Built a simple Python app that parses my personal Notion assignment database and turns it into a calendar subscription.
+  stack: [Python, FastAPI, uv, Vercel]
   repoUrl: https://github.com/ilikejuraj/notion-calendar-sub
   prodUrl: https://notion.jurajpovinec.com/
   featured: false
@@ -28,7 +28,7 @@
 - title: Subs
   kind: personal
   team: solo
-  description: Built a personal web application for tracking my own recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations.
+  description: Built a personal web application for tracking my recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations.
   stack: [Python, Flask, JavaScript, TailwindCSS, SQLAlchemy, uv, Vercel]
   repoUrl: https://github.com/ilikejuraj/subs
   prodUrl: https://subs.jurajpovinec.com
@@ -38,15 +38,15 @@
   kind: university
   team: team
   description: Collaborated in a team of six to build a system for a real client that automatically provisions and maintains project management resources across seven external tools.
-  contribution: Served as project lead. Designed and implemented the API adapters for the external services, lead-to-project conversion logic, database schema, project details view and the AI assistant view.
+  contribution: Served as project lead. Designed and implemented the API adapters for the external services, the lead-to-project conversion logic, the database schema, the project details view, and the AI assistant view.
   stack: [TypeScript, React, Next.js, Prisma, pnpm, Docker, Podman, Git, GitLab, Figma]
   featured: true
   date: "2026-10"
 - title: Reducing Latency & Cost in Serverless Tracing
   kind: university
   team: team
-  description: Worked in a team of five to design and implement a novel approach to serverless tracing, using a sidecar that offloads tracing data from serverless functions and exports them in batches.
-  contribution: Implemented the event-driven order pipeline that the tracing is benchmarked on.
+  description: Worked in a team of five to design and implement a novel approach to serverless tracing, using a sidecar that offloads tracing data from serverless functions and exports it in batches.
+  contribution: Implemented the event-driven order pipeline used to benchmark the tracing approach.
   stack: [Python, FastAPI, Kafka, Prometheus, Docker, Kubernetes, Knative, PostgreSQL]
   repoUrl: https://github.com/ivanperisa/serverless-tracing
   featured: true
@@ -54,7 +54,7 @@
 - title: Personal Website
   kind: personal
   team: solo
-  description: Designed and built a personal website with a minimalistic and clean design. Focused on performance, accessibility and being lightweight.
+  description: Designed and built a personal website with a clean, minimalist design. Focused on performance, accessibility, and a lightweight footprint.
   stack: [Astro, TypeScript, CSS, YAML, Bun, GitHub Actions, Cloudflare]
   repoUrl: https://github.com/ilikejuraj/personal-website
   prodUrl: https://jurajpovinec.com
