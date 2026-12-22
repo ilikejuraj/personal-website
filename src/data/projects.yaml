@@ -1,5 +1,4 @@
-- id: 1
-  title: University Attendance
+- title: University Attendance
   kind: university
   team: team
   description: Collaborated in a team of four to maintain and extend faculty attendance systems for absence and business trip tracking.
@@ -9,8 +8,7 @@
   prodUrl: https://pritomnost.dai.fmph.uniba.sk
   featured: true
   date: "2024-09"
-- id: 2
-  title: Atari AI Agent
+- title: Atari AI Agent
   kind: university
   team: solo
   description: Conducted bachelor's thesis research on various previously proposed modifications to deep reinforcement learning algorithms, applied the modifications to a selected algorithm, and evaluated the results.
@@ -18,8 +16,7 @@
   repoUrl: https://github.com/ilikejuraj/rl-atari
   featured: false
   date: "2025-02"
-- id: 3
-  title: Notion Calendar Sync
+- title: Notion Calendar Sync
   kind: personal
   team: solo
   description: Built a simple python app that parses my personal Notion assignment database and turns into a calendar subscription.
@@ -28,8 +25,7 @@
   prodUrl: https://notion.jurajpovinec.com/
   featured: false
   date: "2026-02"
-- id: 4
-  title: Subs
+- title: Subs
   kind: personal
   team: solo
   description: Built a personal web application for tracking my own recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations.
@@ -38,8 +34,7 @@
   prodUrl: https://subs.jurajpovinec.com
   featured: false
   date: "2026-08"
-- id: 5
-  title: Automatic Project Provisioning
+- title: Automatic Project Provisioning
   kind: university
   team: team
   description: Collaborated in a team of six to build a system for a real client that automatically provisions and maintains project management resources across seven external tools.
@@ -47,8 +42,7 @@
   stack: [TypeScript, React, Next.js, Prisma, pnpm, Docker, Podman, Git, GitLab, Figma]
   featured: true
   date: "2026-10"
-- id: 6
-  title: Reducing Latency & Cost in Serverless Tracing
+- title: Reducing Latency & Cost in Serverless Tracing
   kind: university
   team: team
   description: Worked in a team of five to design and implement a novel approach to serverless tracing, using a sidecar that offloads tracing data from serverless functions and exports them in batches.
@@ -57,8 +51,7 @@
   repoUrl: https://github.com/ivanperisa/serverless-tracing
   featured: true
   date: "2026-10"
-- id: 7
-  title: Personal Website
+- title: Personal Website
   kind: personal
   team: solo
   description: Designed and built a personal website with a minimalistic and clean design. Focused on performance, accessibility and being lightweight.

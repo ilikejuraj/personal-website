@@ -5,7 +5,6 @@ import Label from "./Label.astro";
 type Props = CollectionEntry<"projects">;
 
 const { id, data } = Astro.props;
-const headingId = `project-${id}`;
 
 const kindLabel = {
   personal: "Personal",
@@ -21,9 +20,9 @@ const links = [
 ].filter(({ href }) => href);
 ---
 
-<article class="card" aria-labelledby={headingId}>
+<article class="card" aria-labelledby={id}>
   <div class="head">
-    <h3 id={headingId}>{data.title}</h3>
+    <h3 id={id}>{data.title}</h3>
     <ul class="meta">
       <li>
         <Label name={kindLabel[data.kind]} />
