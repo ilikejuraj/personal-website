@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+
+const charsPerTechnology = 10;
+const charsForLinks = 40;
+const maxRowOfThree = 1350;
+const columns = 24;
+
+const contentSize = ({ data }: CollectionEntry<"projects">) =>
+  data.description.length +
+  (data.team === "team" ? data.contribution.length : 0) +
+  data.stack.length * charsPerTechnology +
+  (data.repoUrl || data.prodUrl ? charsForLinks : 0);
+
+const sum = (sizes: number[]) => sizes.reduce((a, b) => a + b, 0);
+
+/**
+ * Splits the sizes into rows of three, in order. Pairs fill in only when the count doesn't divide by three
+ * or three big projects meet, and go where they keep the rows most even.
+ */
+function splitIntoRows(sizes: number[]) {
+  const pairCost = sum(sizes) ** 2;
+  // Splitting one crowded row can take three pairs, so it costs more than three.
+  const crowdedCost = 4 * pairCost;
+  const extraCost = (row: number[]) => {
+    if (row.length === 2) return pairCost;
+    return sum(row) > maxRowOfThree ? crowdedCost : 0;
+  };
+  // A row of one is only for a sheet with a single project.
+  const best = [
+    { cost: 0, rows: [] as number[][] },
+    { cost: Infinity, rows: [sizes.slice(0, 1)] },
+  ];
+  for (let end = 2; end <= sizes.length; end++) {
+    best[end] = [2, 3]
+      .filter((count) => count <= end)
+      .map((count) => {
+        const row = sizes.slice(end - count, end);
+        const before = best[end - count];
+        const cost = before.cost + sum(row) ** 2 + extraCost(row);
+        return { cost, rows: [...before.rows, row] };
+      })
+      .reduce((a, b) => (b.cost < a.cost ? b : a));
+  }
+  return best[sizes.length].rows;
+}
+
+function rowWidths(row: number[]) {
+  const minWidth = columns / (row.length + 1);
+  const widths = row.map(() => minWidth);
+  while (sum(widths) < columns) {
+    const crowding = row.map((size, i) => size / widths[i]);
+    widths[crowding.indexOf(Math.max(...crowding))]++;
+  }
+  return widths;
+}
+
+const widths = splitIntoRows(projects.map(contentSize)).flatMap(rowWidths);
+---
+
+<ul class="sheet" style={{ "--columns": columns }}>
+  {projects.map((project, i) => (
+    <li class:list={{ featured: project.data.featured }} style={{ "--width": widths[i] }}>
+      <ProjectCard {...project} heading="h2" highlight={project.data.featured} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sheet {
+    margin-top: calc(var(--space-xl) + var(--space-md));
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    padding: 1px 0 0 1px;
+  }
+
+  li {
+    grid-column: span var(--width);
+    /* Overlaps the neighbours' borders, so touching cards share one hairline. */
+    margin: -1px 0 0 -1px;
+  }
+
+  /* Lifts a darker border above its neighbours'. */
+  .featured {
+    z-index: 1;
+  }
+
+  @media (max-width: 1023px) {
+    li {
+      grid-column: span calc(var(--columns) / 2);
+    }
+
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    li {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

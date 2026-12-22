@@ -14,7 +14,6 @@
   description: Conducted bachelor's thesis research on various previously proposed modifications to deep reinforcement learning algorithms, applied the modifications to a selected algorithm, and evaluated the results.
   stack: [Python, PyTorch, Gymnasium, ALE, SB3, CleanRL, Weights & Biases]
   repoUrl: https://github.com/ilikejuraj/rl-atari
-  featured: false
   date: "2025-02"
 - title: Notion Calendar Sync
   kind: personal
@@ -23,14 +22,12 @@
   stack: [Python, FastAPI, uv, Vercel]
   repoUrl: https://github.com/ilikejuraj/notion-calendar-sub
   prodUrl: https://notion.jurajpovinec.com/
-  featured: false
   date: "2026-02"
 - title: Distributed Systems Technologies
   kind: university
   team: solo
   description: A collection of assignments from the Distributed Systems Technologies course at TU Wien. Explored data persistence, microservices, dependency injection, aspect-oriented programming, message queues, container autoscaling, and stream processing.
   stack: [Java, Python, Hibernate, jOOQ, MongoDB, Redis, JAX-RS, gRPC, AspectJ, RabbitMQ, Docker, Apache Flink]
-  featured: false
   date: "2026-03"
 - title: Subs
   kind: personal
@@ -39,7 +36,6 @@
   stack: [Python, Flask, JavaScript, TailwindCSS, SQLAlchemy, uv, Vercel]
   repoUrl: https://github.com/ilikejuraj/subs
   prodUrl: https://subs.jurajpovinec.com
-  featured: false
   date: "2026-08"
 - title: Advanced Internet Computing
   kind: university
@@ -47,7 +43,6 @@
   description: Worked in a group of five on a collection of assignments from the Advanced Internet Computing course at TU Wien. Explored containerization, microservices, message queues, container orchestration, serverless computing, and event-driven architecture.
   contribution: Built the storage component of a network measurement pipeline, first as a RabbitMQ-based microservice and then as an event-driven serverless function on Knative.
   stack: [Python, FastAPI, RabbitMQ, Redis, Garage S3, Docker, Kubernetes, Knative, CloudEvents]
-  featured: false
   date: "2026-10"
 - title: Automatic Project Provisioning
   kind: university
@@ -73,5 +68,4 @@
   stack: [Astro, TypeScript, CSS, YAML, Bun, GitHub Actions, Cloudflare]
   repoUrl: https://github.com/ilikejuraj/personal-website
   prodUrl: https://jurajpovinec.com
-  featured: false
   date: "2026-12"

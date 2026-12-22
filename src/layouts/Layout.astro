@@ -39,8 +39,7 @@ const ogImage = { path: "/og.png", width: 2400, height: 1260 };
     <Font cssVariable="--font-sans" preload />
     <script is:inline>
       try {
-        const theme = localStorage.getItem("theme");
-        if (theme) document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = localStorage.getItem("theme");
       } catch {}
       document.documentElement.dataset.js = "";
     </script>

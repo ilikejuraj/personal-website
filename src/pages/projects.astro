@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import ProjectSheet from "../components/ProjectSheet.astro";
+import { fullName, role } from "../consts";
+import { getProjectsNewestFirst } from "../projects";
+
+const projects = await getProjectsNewestFirst();
+---
+
+<Layout title="Projects" description={`Projects by ${fullName}, ${role}`}>
+  <PageHeading title="Projects" />
+  <ProjectSheet projects={projects} />
+</Layout>
