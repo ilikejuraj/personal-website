@@ -14,7 +14,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
