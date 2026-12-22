@@ -58,7 +58,6 @@
   description: Worked in a team of five to design and implement a novel approach to serverless tracing, using a sidecar that offloads tracing data from serverless functions and exports it in batches.
   contribution: Implemented the event-driven order pipeline used to benchmark the tracing approach.
   stack: [Python, FastAPI, Kafka, Prometheus, Docker, Kubernetes, Knative, PostgreSQL]
-  repoUrl: https://github.com/ivanperisa/serverless-tracing
   featured: true
   date: "2026-10"
 - title: Personal Website
