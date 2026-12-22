@@ -36,7 +36,7 @@ const experience = defineCollection({
 
 const projectBase = z.object({
   title: z.string(),
-  kind: z.enum(["personal", "university", "work", "opensource"]),
+  kind: z.enum(["personal", "university", "work", "contribution"]),
   description: z.string(),
   stack: z.array(z.string()).min(1),
   repoUrl: z.url().optional(),
