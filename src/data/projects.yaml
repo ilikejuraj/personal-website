@@ -25,6 +25,13 @@
   prodUrl: https://notion.jurajpovinec.com/
   featured: false
   date: "2026-02"
+- title: Distributed Systems Technologies
+  kind: university
+  team: solo
+  description: A collection of assignments from the Distributed Systems Technologies course at TU Wien. Explored data persistence, microservices, dependency injection, aspect-oriented programming, message queues, container autoscaling, and stream processing.
+  stack: [Java, Python, Hibernate, jOOQ, MongoDB, Redis, JAX-RS, gRPC, AspectJ, RabbitMQ, Docker, Apache Flink]
+  featured: false
+  date: "2026-03"
 - title: Subs
   kind: personal
   team: solo
@@ -34,6 +41,14 @@
   prodUrl: https://subs.jurajpovinec.com
   featured: false
   date: "2026-08"
+- title: Advanced Internet Computing
+  kind: university
+  team: team
+  description: Worked in a group of five on a collection of assignments from the Advanced Internet Computing course at TU Wien. Explored containerization, microservices, message queues, container orchestration, serverless computing, and event-driven architecture.
+  contribution: Built the storage component of a network measurement pipeline, first as a RabbitMQ-based microservice and then as an event-driven serverless function on Knative.
+  stack: [Python, FastAPI, RabbitMQ, Redis, Garage S3, Docker, Kubernetes, Knative, CloudEvents]
+  featured: false
+  date: "2026-10"
 - title: Automatic Project Provisioning
   kind: university
   team: team
