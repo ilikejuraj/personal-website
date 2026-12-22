@@ -7,6 +7,7 @@
   --accent: light-dark(#273be2, #6373ff);
   --page-pad: clamp(1.25rem, 4vw, 3.5rem);
   --page-max: 80rem;
+  --text-max: 38rem;
 
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -29,15 +30,6 @@
   --space-section: clamp(4rem, 8vw, 7rem);
 
   --border-strong: 1px solid var(--line-strong);
-}
-
-/* Set by the theme toggle; without it the OS setting decides. */
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 
 *,
@@ -97,11 +89,6 @@ strong {
   font-weight: 600;
 }
 
-h3 {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-heading);
-}
-
 p {
   text-wrap: pretty;
 }
@@ -109,13 +96,9 @@ p {
 a,
 button {
   color: var(--text);
-  transition: color 120ms;
-}
-
-a,
-.link-list button {
   text-decoration: underline 1px;
   text-underline-offset: 0.35em;
+  transition: color 120ms;
 }
 
 button {
@@ -186,9 +169,4 @@ button:hover {
   display: inline-block;
   /* Enlarges the hit area. */
   padding-block: var(--space-2xs);
-}
-
-.secondary {
-  color: var(--muted);
-  font-size: var(--font-size-sm);
 }

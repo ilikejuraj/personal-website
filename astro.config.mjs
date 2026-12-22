@@ -1,17 +1,11 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 
-/**
- * @param {number} from
- * @param {number} to
- */
-const codePoints = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i));
-
 const glyphs = [
-  ...codePoints(0x20, 0x7e),
-  ...codePoints(0xc0, 0xff).filter((c) => c !== "×" && c !== "÷"),
-  ..."\u00a0©°·",
-  ..."–—‘’“”…•→↗",
+  // Printable ASCII.
+  ...Array.from({ length: 0x7f - 0x20 }, (_, i) => String.fromCodePoint(0x20 + i)),
+  ..."\u00a0·–—‘’“”…•",
+  ..."áäéöüß",
 ];
 
 export default defineConfig({

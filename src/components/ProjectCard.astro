@@ -2,18 +2,14 @@
 import type { CollectionEntry } from "astro:content";
 import Label from "./Label.astro";
 
-type Props = CollectionEntry<"projects">;
+type Props = CollectionEntry<"projects"> & {
+  heading?: "h2" | "h3";
+  highlight?: boolean;
+};
 
-const { id, data } = Astro.props;
-const headingId = `project-${id}`;
+const { id, data, heading: Heading = "h3", highlight = false } = Astro.props;
 
-const kindLabel = {
-  personal: "Personal",
-  university: "University",
-  work: "Work",
-  opensource: "Open-source",
-} satisfies Record<Props["data"]["kind"], string>;
-const teamLabel = { solo: "Solo", team: "Team" } satisfies Record<Props["data"]["team"], string>;
+const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
 
 const links = [
   { href: data.repoUrl, label: "GitHub" },
@@ -21,15 +17,17 @@ const links = [
 ].filter(({ href }) => href);
 ---
 
-<article class="card" aria-labelledby={headingId}>
+<article class:list={["card", { highlight }]} aria-labelledby={id}>
   <div class="head">
-    <h3 id={headingId}>{data.title}</h3>
+    <Heading id={id} class="title">
+      {data.title}
+    </Heading>
     <ul class="meta">
       <li>
-        <Label name={kindLabel[data.kind]} />
+        <Label name={capitalize(data.kind)} />
       </li>
       <li>
-        <Label name={teamLabel[data.team]} />
+        <Label name={capitalize(data.team)} />
       </li>
     </ul>
   </div>
@@ -69,14 +67,21 @@ const links = [
     font-size: var(--font-size-md);
   }
 
+  /* The labels sit beside the title, and go under it only when its longest word doesn't fit next to them. */
   .head {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--space-xs) var(--space-md);
   }
 
-  h3 {
-    min-width: 0;
+  .title {
+    flex: 1 1 0;
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-heading);
+  }
+
+  p {
+    max-width: var(--text-max);
   }
 
   .description {
@@ -102,6 +107,10 @@ const links = [
 
   .links {
     padding-top: var(--space-md);
+  }
+
+  .highlight {
+    border-color: var(--text);
   }
 
   @media (max-width: 1023px) {

@@ -5,6 +5,7 @@ import PageHeading from "../components/PageHeading.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import { firstName, fullName, role, maxFeaturedProjects } from "../consts";
+import { getProjectsNewestFirst } from "../projects";
 
 const education = (await getCollection("education")).map(
   ({ data: { institution: title, degree, description, ...entry } }) => ({
@@ -20,12 +21,10 @@ const timeline = [...education, ...experience].sort((a, b) => b.start.localeComp
 
 const tagline = `a ${role} in Vienna`;
 
-const featured = (await getCollection("projects", ({ data }) => data.featured))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, maxFeaturedProjects);
+const featured = (await getProjectsNewestFirst()).filter(({ data }) => data.featured).slice(0, maxFeaturedProjects);
 ---
 
-<Layout description={`${fullName}, ${tagline}`}>
+<Layout description={`${fullName}, ${tagline}.`}>
   <div class="intro">
     <section aria-labelledby="about">
       <PageHeading eyebrow="Hey, I'm" title={firstName} />
@@ -39,12 +38,12 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
       </h2>
       <p class="bio">
         I'm currently studying at TU Wien, where I focus on Distributed & Next Generation Computing and Machine
-        Learning. I've been programming in Python since freshman year at high school and have coursework in Java and
-        TypeScript. I don't shy away from learning new technologies and languages though, so I'm always out trying new
+        Learning. I've been programming in Python since my freshman year of high school and have coursework in Java and
+        TypeScript. I don't shy away from learning new technologies and languages, though, so I'm always trying out new
         stuff.
       </p>
 
-      <p class="bio">In my freetime, I love playing tennis, golf, Call of Duty, and going to the gym.</p>
+      <p class="bio">In my free time, I love playing tennis, golf, and Call of Duty, and going to the gym.</p>
     </section>
     <section class="timeline" aria-labelledby="timeline">
       <h2 id="timeline" class="visually-hidden">
@@ -82,7 +81,7 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
   }
 
   .bio {
-    max-width: 38rem;
+    max-width: var(--text-max);
     margin-top: var(--space-xl);
     color: var(--muted);
   }
@@ -93,13 +92,10 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
     gap: var(--space-section);
   }
 
-  .timeline {
-    display: grid;
-  }
-
   .timeline ol {
     display: flex;
     flex-direction: column;
+    height: 100%;
   }
 
   .projects {

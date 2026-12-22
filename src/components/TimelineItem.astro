@@ -8,11 +8,10 @@ type Props = TimelineEntry & {
 
 const { start, end, location, highlights, title, subtitle } = Astro.props;
 
-function formatYearMonth(value: string) {
-  const [year, month] = value.split("-");
-  if (!month) return year;
-  return `${new Date(2000, Number(month) - 1).toLocaleString("en-US", { month: "short" })} ${year}`;
-}
+const formatYearMonth = (value: string) =>
+  value.includes("-")
+    ? new Date(value).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+    : value;
 ---
 
 <li class:list={["item", { current: !end }]}>
@@ -80,8 +79,15 @@ function formatYearMonth(value: string) {
     font-variant-numeric: tabular-nums;
   }
 
+  .secondary {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+  }
+
   h3 {
     margin-top: var(--space-3xs);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-heading);
   }
 
   .subtitle {
