@@ -4,7 +4,7 @@ This is the code for my personal site.
 
 ## Stack
 
-The site is built using Astro, TypeScript, plain CSS and Bun.
+The site is built using Astro, TypeScript, CSS and Bun.
 
 ## Running it locally
 
