@@ -1,10 +1,10 @@
 # jurajpovinec.com
 
-This is the code for my personal site, [jurajpovinec.com](https://jurajpovinec.com).
+This is the code for my personal site.
 
 ## Stack
 
-The site is built using Astro, uses plain CSS, bun as the package manager, and Vercel as the hosting provider.
+The site is built using Astro, TypeScript, CSS and Bun.
 
 ## Running it locally
 
@@ -24,13 +24,6 @@ The dev server runs at `http://localhost:4321`.
 | `bun run preview`      | Serves the build from `dist/`                           |
 | `bun run format`       | Formats the code with Prettier                          |
 | `bun run format:check` | Checks the formatting without changing any files        |
-
-## Deployment
-
-Vercel builds and deploys the site from GitHub.
-Each push to `main` updates jurajpovinec.com, and every other branch gets a preview deployment.
-On every pull request and every push to `main`, GitHub Actions checks the formatting and runs the build.
-Dependabot opens weekly pull requests that update the dependencies and GitHub Actions.
 
 ## Credits
 
