@@ -3,7 +3,7 @@
   team: team
   description: Collaborated in a team of four to maintain and extend faculty attendance systems for absence and business trip tracking.
   contribution: Implemented user-requested features including business trip accounting integration, email notifications, and automated document generation.
-  stack: [PHP, Laravel, Python, JavaScript, HTML, CSS, MySQL, Git, GitHub]
+  stack: [PHP, Laravel, Python, JavaScript, CSS, MySQL, Git]
   repoUrl: https://github.com/TIS2023-FMFI/pracovne-cesty
   prodUrl: https://pritomnost.dai.fmph.uniba.sk
   date: "2024-09"
@@ -18,7 +18,7 @@
   kind: personal
   team: solo
   description: Built a simple Python app that parses my personal Notion assignment database and turns it into a calendar subscription.
-  stack: [Python, FastAPI, uv, Vercel]
+  stack: [Python, FastAPI]
   repoUrl: https://github.com/ilikejuraj/notion-calendar-sub
   prodUrl: https://notion.jurajpovinec.com/
   date: "2026-02"
@@ -32,7 +32,7 @@
   kind: personal
   team: solo
   description: Built a personal web application for tracking my recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations.
-  stack: [Python, Flask, JavaScript, TailwindCSS, SQLAlchemy, uv, Vercel]
+  stack: [Python, Flask, JavaScript, Tailwind CSS, SQLAlchemy]
   repoUrl: https://github.com/ilikejuraj/subs
   prodUrl: https://subs.jurajpovinec.com
   date: "2026-08"
@@ -41,14 +41,14 @@
   team: team
   description: Worked in a group of five on a collection of assignments from the Advanced Internet Computing course at TU Wien. Explored containerization, microservices, message queues, container orchestration, serverless computing, and event-driven architecture.
   contribution: Built the storage component of a network measurement pipeline, first as a RabbitMQ-based microservice and then as an event-driven serverless function on Knative.
-  stack: [Python, FastAPI, RabbitMQ, Redis, Garage S3, Docker, Kubernetes, Knative, CloudEvents]
+  stack: [Python, FastAPI, RabbitMQ, Redis, Garage S3, Docker, Kubernetes, Knative]
   date: "2026-10"
 - title: Automatic Project Provisioning
   kind: university
   team: team
   description: Collaborated in a team of six to build a system for a real client that automatically provisions and maintains project management resources across seven external tools.
   contribution: Served as project lead. Designed and implemented the API adapters for the external services, the lead-to-project conversion logic, the database schema, the project details view, and the AI assistant view.
-  stack: [TypeScript, React, Next.js, Prisma, pnpm, Docker, Podman, Git, GitLab, Figma]
+  stack: [TypeScript, React, Next.js, Prisma, Docker, Podman, Git, Figma]
   date: "2026-10"
   featured: true
 - title: Reducing Latency & Cost in Serverless Tracing
@@ -61,8 +61,8 @@
 - title: Personal Website
   kind: personal
   team: solo
-  description: Designed and built a personal website with a clean, minimalist design. Focused on performance, accessibility, and a lightweight footprint.
-  stack: [Astro, TypeScript, CSS, YAML, Bun, GitHub Actions, Cloudflare]
+  description: Designed and built my personal website with a focus on fast loading, accessibility, and responsiveness.
+  stack: [Astro, TypeScript, CSS, GitHub Actions]
   repoUrl: https://github.com/ilikejuraj/personal-website
   prodUrl: https://jurajpovinec.com
   date: "2026-12"
