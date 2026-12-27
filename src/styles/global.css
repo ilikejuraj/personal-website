@@ -159,13 +159,13 @@ button:hover {
   text-align: center;
 }
 
-.link-list {
+.inline-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-lg);
 }
 
-.link-list :is(a, button) {
+.inline-list :is(a, button) {
   display: inline-block;
   /* Enlarges the hit area. */
   padding-block: var(--space-2xs);

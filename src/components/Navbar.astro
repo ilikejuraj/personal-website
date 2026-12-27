@@ -9,7 +9,7 @@ const links = [
 
 <header class="page-width">
   <nav aria-label="Main">
-    <ul class="link-list">
+    <ul class="inline-list">
       {links.map(({ href, label }) => (
         <li>
           <a href={href} aria-current={href === path ? "page" : undefined} data-label={label}>
@@ -74,7 +74,6 @@ const links = [
 
   nav a[aria-current="page"] {
     font-weight: 600;
-    text-shadow: 0 0 0.75em color-mix(in srgb, currentColor 60%, transparent);
   }
 
   .divider {
