@@ -75,7 +75,7 @@ const widths = splitIntoRows(projects.map(contentSize)).flatMap(rowWidths);
 
 <style>
   .sheet {
-    margin-top: calc(var(--space-xl) + var(--space-md));
+    margin-top: var(--space-xl);
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     padding: 1px 0 0 1px;

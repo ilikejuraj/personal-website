@@ -9,6 +9,8 @@ const projects = await getProjectsNewestFirst();
 ---
 
 <Layout title="Projects" description={`Projects by ${fullName}, ${role}`}>
-  <PageHeading title="Projects" />
-  <ProjectSheet projects={projects} />
+  <div>
+    <PageHeading title="Projects" />
+    <ProjectSheet projects={projects} />
+  </div>
 </Layout>
