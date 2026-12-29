@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { Font } from "astro:assets";
+import DotGrid from "../components/DotGrid.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import { fullName, role } from "../consts";
@@ -45,6 +46,7 @@ const ogImage = { path: "/og.png", width: 2400, height: 1260 };
     </script>
   </head>
   <body>
+    <DotGrid />
     <Navbar />
     <main class="page-width">
       <slot />

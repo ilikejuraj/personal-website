@@ -36,6 +36,7 @@
   repoUrl: https://github.com/ilikejuraj/subs
   prodUrl: https://subs.jurajpovinec.com
   date: "2026-08"
+  featured: true
 - title: Advanced Internet Computing
   kind: university
   team: team
