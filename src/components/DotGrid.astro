@@ -1,0 +1,55 @@
+<div class="dot-grid" aria-hidden="true"></div>
+
+<style>
+  /* Registered so that it can transition. */
+  @property --highlight {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  .dot-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 10rem at var(--x, 0) var(--y, 0),
+      color-mix(in srgb, var(--accent) var(--highlight), var(--line-strong)),
+      var(--line-strong)
+    );
+    mask: url("../assets/dot-grid.svg") center top / 32px;
+  }
+
+  .dot-grid.active {
+    --highlight: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot-grid:not(.active) {
+      transition: --highlight 600ms ease-out;
+    }
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLElement>(".dot-grid")!;
+
+  const highlight = ({ pageX, pageY }: PointerEvent | Touch) => {
+    grid.style.setProperty("--x", `${pageX}px`);
+    grid.style.setProperty("--y", `${pageY}px`);
+    grid.classList.add("active");
+  };
+
+  const fade = () => grid.classList.remove("active");
+
+  addEventListener("pointerdown", highlight);
+  addEventListener("pointermove", highlight);
+  document.documentElement.addEventListener("pointerleave", ({ pointerType }) => {
+    if (pointerType !== "touch") fade();
+  });
+  // Browsers stop sending pointer events when a touch starts scrolling, but touch events continue until the finger lifts.
+  addEventListener("touchmove", ({ touches }) => highlight(touches[0]), { passive: true });
+  addEventListener("touchend", fade);
+  addEventListener("touchcancel", fade);
+</script>
