@@ -31,8 +31,8 @@
 - title: Subs
   kind: personal
   team: solo
-  description: Built a personal web application for tracking my recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations.
-  stack: [Python, Flask, JavaScript, Tailwind CSS, SQLAlchemy]
+  description: Built a personal web application for tracking my recurring expenses, featuring subscription organization, category-based spending insights, and calendar integration for upcoming payments and expirations. Later rebuilt overnight using AI coding agents.
+  stack: [Python, Flask, SQLAlchemy, TypeScript, CSS, GitHub Actions]
   repoUrl: https://github.com/ilikejuraj/subs
   prodUrl: https://subs.jurajpovinec.com
   date: "2026-08"
