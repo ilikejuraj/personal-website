@@ -39,8 +39,11 @@ const formatYearMonth = (value: string) =>
     --node: 0.6875rem;
     /* Centres the node on the heading's first line, below the dates line and the heading's margin. */
     --node-top: calc(
-      var(--font-size-sm) * var(--line-height-body) + var(--space-2xs) +
-        (var(--font-size-lg) * var(--line-height-heading) - var(--node)) / 2
+      var(--font-size-sm) *
+      var(--line-height-body) +
+      var(--space-2xs) +
+      (var(--font-size-lg) * var(--line-height-heading) - var(--node)) /
+      2
     );
     position: relative;
     padding-left: var(--space-xl);

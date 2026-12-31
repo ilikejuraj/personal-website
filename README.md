@@ -22,8 +22,10 @@ The dev server runs at `http://localhost:4321`.
 | `bun run dev`          | Starts the dev server                                   |
 | `bun run build`        | Type checks the code, then builds the site into `dist/` |
 | `bun run preview`      | Serves the build from `dist/`                           |
-| `bun run format`       | Formats the code with Prettier                          |
+| `bun run format`       | Formats the code with Biome                             |
 | `bun run format:check` | Checks the formatting without changing any files        |
+| `bun run check`        | Checks formatting, lint rules and import order          |
+| `bun run check:fix`    | Applies Biome's safe fixes                              |
 
 ## Credits
 
