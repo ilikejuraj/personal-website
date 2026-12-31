@@ -5,12 +5,24 @@
 {
   "languages": {
     "Astro": {
-      "format_on_save": "on",
-      "formatter": "prettier",
-      "prettier": {
-        "allowed": true,
-        "plugins": ["prettier-plugin-astro"],
-      },
+      "formatter": { "language_server": { "name": "biome" } },
+      "code_actions_on_format": { "source.fixAll.biome": true, "source.organizeImports.biome": true }
     },
-  },
+    "TypeScript": {
+      "formatter": { "language_server": { "name": "biome" } },
+      "code_actions_on_format": { "source.fixAll.biome": true, "source.organizeImports.biome": true }
+    },
+    "JavaScript": {
+      "formatter": { "language_server": { "name": "biome" } },
+      "code_actions_on_format": { "source.fixAll.biome": true, "source.organizeImports.biome": true }
+    },
+    "CSS": {
+      "language_servers": ["biome", "..."],
+      "formatter": { "language_server": { "name": "biome" } }
+    },
+    "JSON": { "formatter": { "language_server": { "name": "biome" } } },
+    "JSONC": { "formatter": { "language_server": { "name": "biome" } } },
+    "YAML": { "formatter": { "language_server": { "name": "biome" } } },
+    "Markdown": { "formatter": { "language_server": { "name": "biome" } } }
+  }
 }
